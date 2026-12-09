@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="BRIDGE-07 舰载终端交互工程：UE5.8.4，9 屏信息架构、12 动效 Token、4 张 DataTable、15 条量化验收，附引擎自检原文与打包结果。">
+<title>BRIDGE-07 · 舰载终端交互工程</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='44' font-size='26' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='white'%3EB7%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+</head>
+<body style="--c:#2563eb">
+<header><div class="hd">
+  <a class="logo" href="index.html">作品<b>集</b></a>
+  <nav>
+    <a href="index.html">总览</a>
+    <a href="index.html#ai">AI / 数据智能</a>
+    <a href="index.html#engine">引擎 / 界面</a>
+    <a href="index.html#product">产品 / 工具</a>
+    <a href="index.html#edu">教育 / 专业</a>
+  </nav>
+</div></header>
+<div class="hero"><div class="wrap">
+  <span class="kicker">引擎 / 界面工程 · 能力证据项目</span>
+  <h1>BRIDGE-07 · 舰载终端交互工程</h1>
+  <p>基于 UE5.8.4 构建一套终端交互界面，将交互稿转译为引擎可执行的规格，并以实机数据与打包结果逐条验收。性质为能力证据项目，非可玩成品。</p>
+  <div class="tags"><span class="tag">UE 5.8.4</span><span class="tag">交互设计 / 数据结构 / 验收体系</span><span class="tag">2026-12</span></div>
+</div></div>
+<main class="wrap">
+  <a class="back" href="index.html#engine">← 返回引擎 / 界面工程</a>
+
+  <div class="glance">
+    <div class="gl-h">项目概览</div>
+    <dl>
+      <dt>问题</dt><dd>交互稿与引擎实现之间常依赖口头对齐，动效时长、文案联动、多屏跳转等约定无法逐条核对。</dd>
+      <dt>作者与职责</dt><dd>本人独立开发：交互设计、信息架构、动效规范、引擎实现、数据结构与验收体系。</dd>
+      <dt>交付</dt><dd class="gl-big">9 屏 / 5 层架构 · 12 个动效 Token · 4 张 DataTable · 15 条量化验收 · 60.0 fps · EXE 打包成功</dd>
+      <div class="gl-line"></div>
+      <dt>核心结论</dt><dd>证明从设计规格到引擎实现、再到实机验收与打包交付的整条链路可以独立走通并逐条核对。</dd>
+    </dl>
+  </div>
+
+  <div class="rolebar"><span>交互设计</span><span>信息架构</span><span>动效规范</span><span>数据结构</span><span>实机验收</span><span>排错与打包</span></div>
+
+  <section>
+    <h2>背景与目标</h2>
+    <p class="lead">「交互稿画好交给程序实现」之间隔着大片模糊地带：动效时长多少算对、文案改动界面是否跟随、多屏跳转如何保证不迷路。这些若不写死，最终只能靠反复对齐。</p>
+    <p>本项目要证明的是：<b>能把一条完整的链走通</b>——从交互稿出发，转译为引擎可执行、指标可核对的规格，再用实机证据逐条验收。它是能力证据项目，不是可玩成品。</p>
+  </section>
+
+  <section>
+    <h2>实现路径 · 四个阶段</h2>
+    <div class="grid">
+      <div class="card"><h3 style="margin-top:0">一 · 从体验反推架构</h3><p>先将值更员的一天拆为任务流，再决定界面归属。9 屏、5 层，每层写明入口出口与状态；返回链路仅依赖栈顺序，不依赖记忆。</p></div>
+      <div class="card"><h3 style="margin-top:0">二 · 动效转为规范</h3><p>将设计意图翻译为 12 个可量化数值，每个附依据：进入与退出约 1.5:1，模态 280ms 留出心理切换余量。设计分歧在表上解决。</p></div>
+      <div class="card"><h3 style="margin-top:0">三 · 内容数据化</h3><p>4 张表 + 命名规范，业务文案硬编码为 0。面向策划的接口是表行句柄，改表即生效，内容改动无需改代码。</p></div>
+      <div class="card"><h3 style="margin-top:0">四 · 验收前置</h3><p>15 条标准先于实现写定。「是否完成」由表格判定，不凭感觉。</p></div>
+    </div>
+    <details class="tech">
+      <summary>技术取舍</summary>
+      <div class="tech-body">
+        <ul>
+          <li><b>插值收敛，不用固定时长动画：</b>功率重分配时目标值随拖动连续变化，固定时长必然穿帮；放弃逐帧精确编排，换取中断安全。</li>
+          <li><b>图标走单图软引用，图集留作扩展底座：</b>500 条列表若走硬引用会形成引用雪球；采用软引用 + 异步加载 + 占位图。</li>
+          <li><b>五层 Layer + Back 统一路由：</b>Toast 设为非交互层不消费 Back，Modal 独立成层保证输入隔离，Back 由框架逐层出栈。</li>
+          <li><b>实现对照：</b>表演型动效用 UWidgetAnimation，状态型用 FInterpTo 插值（天然可中断）；FText 保本地化、TSoftObjectPtr 软引用防卡顿、GameplayTag 保扩展。</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <section>
+    <h2>结果 · 验收实绩</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>条目</th><th>口径</th><th>结果</th></tr></thead>
+      <tbody>
+        <tr><td>L1 500 条滚动</td><td>median ≥ 60fps</td><td class="ok">PASS · 60.0fps，684 帧采样</td></tr>
+        <tr><td>L2 虚拟化</td><td>可视区实例化</td><td class="ok">501 → 26 live，池复用生效</td></tr>
+        <tr><td>L3 签收单行刷新</td><td>邻行不触发</td><td class="ok">PASS · 局部失效节点</td></tr>
+        <tr><td>D1 改表生效</td><td>PIE 立即渲染新值</td><td class="ok">PASS · 对照实验 + 还原</td></tr>
+        <tr><td>D2 硬编码中文</td><td>业务文案 = 0</td><td class="ok">PASS · 14 个 WBP 全量普查</td></tr>
+        <tr><td>A1 动效还原</td><td>逐帧误差 ≤ 1 帧</td><td class="ok">PASS · 6 曲线回读断言</td></tr>
+        <tr><td>A2 连点 5 次</td><td>无残留弹窗</td><td class="ok">PASS · live = 1</td></tr>
+        <tr><td>M8 打包 EXE</td><td>启动冒烟</td><td class="ok">PASS · 加载 0.29s，日志零 ensure</td></tr>
+      </tbody>
+    </table></div>
+    <details class="tech">
+      <summary>缺陷修复闭环</summary>
+      <div class="tech-body">
+        <ul>
+          <li><b>L2 虚拟化失效：</b>500 条全量实例化、滚动卡死；根因为列表槽设为 AUTOMATIC 被撑至 20202px，改 FILL 后 live 从 501 降至 26。</li>
+          <li><b>FText 本地化缺陷：</b>界面显示 NSLOCTEXT 原始 key；改为直接取 FText 字段后，62 行采样错误归零。</li>
+          <li><b>QuestPanel 引用断链：</b>删资产重建数据表后蓝图引用固化为 null；二进制扫描 uasset 确认，重建节点并重接 4 条线，编译零错误。</li>
+          <li><b>A3 收尾双事故：</b>清理脚本用子串匹配误删定义本体；按终态重接 8 条线，逐线核对复原。</li>
+          <li><b>M3/M4 交互层五连缺陷：</b>「接线正确 ≠ 运行正确」，纯节点惰性求值顺序与实例可编辑性等运行时缺陷靠 PIE 逐个抓出并修复。</li>
+          <li><b>M8 打包四层障碍：</b>中文路径乱码、5.8 新字段静默丢弃、Zen oplog 404、打包版独有 PSO 崩溃，逐一解决后 BUILD SUCCESSFUL。</li>
+        </ul>
+        <p><b>证据形态：</b>7/7 关键资产自检通过；40 个游戏资产（Widget 14 / IA 8 / BP 6 / DT 4 / UDS 4 / IMC 2）；82 + 97 行 Python 驱动脚本与过程记录；518 个交付包文件（含 SHA256 清单）。</p>
+      </div>
+    </details>
+  </section>
+
+  <section>
+    <h2>复盘</h2>
+    <div class="takeaway">
+      <p style="margin:0 0 8px"><b>「先写验收，再动手」是节省时间的，不是增加麻烦。</b></p>
+      <p style="margin:0">15 条标准先写定，后续设计分歧都在表上解决，避免反复返工。另一个被反复验证的教训是「接线正确 ≠ 运行正确」——节点连对了，运行时照样出缺陷，必须靠实机逐条抓出。打包的四层障碍也表明：本地能运行与能交付给用户，中间还隔着多道工序。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>边界说明</h2>
+    <div class="boundary">
+      <ul>
+        <li>本项目为能力证据项目，非可玩成品；验证的是从零搭建、排错与打包交付的能力。</li>
+        <li>MVVM 仅完成「建类 + 挂 ViewModel」，运行时字段绑定为 0，3 个字段仅备用，不可表述为完整数据绑定。</li>
+        <li>九屏中真正落地的是任务 / 消息 / 货舱三面板与页签切换；任务详情、SaveGame、手柄实测未做。</li>
+        <li>15 条验收中部分仍为待实测或降级（无手柄环境、缺录屏工具）。</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="evidence">
+    <h2>证据与核验<span class="verify-chip">原始记录</span></h2>
+    <p class="ev-sub">引擎自检原文带精确时间戳，交付包含逐文件哈希清单，可按条目核对。</p>
+    <div class="ev-grid">
+      <div class="ev">
+        <div class="ev-t">公开页</div>
+        <ul>
+          <li><a href="https://workbuddy.link/p/pVZUybzdhCYKTl9JWmwb5m" target="_blank" rel="noopener">能力证据作品集页（免登录）</a></li>
+          <li>含 6 张托管证据图、验收实绩表、缺陷闭环与演示动线</li>
+        </ul>
+      </div>
+      <div class="ev">
+        <div class="ev-t">引擎自检原文</div>
+        <ul>
+          <li>自检报告原文：Generated <code>2026-12-06T17:24:43</code></li>
+          <li>EngineVersion=5.8.4；AssetsExist=7/7；TotalGameAssets=40；MVVMBindings=0</li>
+          <li>逐条列出 7 个关键资产路径与 40 个资产分类统计</li>
+        </ul>
+      </div>
+      <div class="ev">
+        <div class="ev-t">交付包</div>
+        <ul>
+          <li>完整交付包 69MB / 518 文件，含 MANIFEST SHA256 清单</li>
+          <li>Python 驱动脚本 82 个 + 过程调试记录 97 个 + 过程截图 30 张</li>
+          <li>本机路径：<code>D:/WorkBuddy/BRIDGE07/</code> 与打包 EXE，可现场打开复验</li>
+        </ul>
+      </div>
+      <div class="ev">
+        <div class="ev-t">验收与演示</div>
+        <ul>
+          <li>15 条验收标准逐条状态表（✅ 已验证 / 🟡 部分 / ⬜ 未验证）</li>
+          <li>T7 验收证据包原文，含六个缺陷修复闭环的根因与复验记录</li>
+          <li>现场演示动线约 3 分钟，含控制台自检脚本与 EXE 冒烟</li>
+        </ul>
+      </div>
+    </div>
+    <div class="attrib"><b>作者归属：</b>本项目由本人独立开发，从交互设计、信息架构、动效规范，到引擎实现、实机排错与打包交付，均由本人完成。可核验材料包括引擎自检报告原文（含 2026-12-06 精确时间戳）、518 文件 SHA256 清单、过程脚本与调试记录，以及现场演示动线。</div>
+  </div>
+</main>
+<footer>BRIDGE-07 · 引擎 / 界面工程 · 最近更新 2026-12-09</footer>
+</body>
+</html>
