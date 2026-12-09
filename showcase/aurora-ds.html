@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="aurora-ds 战斗界面 UI 资产包 v1.5：深色科幻二次元，32 枚矢量图标、33 张质感切图、设计系统、一致性校验与可复现脚本。">
+<title>aurora-ds · 战斗界面 UI 资产包</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237c3aed'/%3E%3Ctext x='32' y='44' font-size='26' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='white'%3EAU%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+</head>
+<body style="--c:#7c3aed">
+<header><div class="hd">
+  <a class="logo" href="index.html">作品<b>集</b></a>
+  <nav>
+    <a href="index.html">总览</a>
+    <a href="index.html#ai">AI / 数据智能</a>
+    <a href="index.html#engine">引擎 / 界面</a>
+    <a href="index.html#product">产品 / 工具</a>
+    <a href="index.html#edu">教育 / 专业</a>
+  </nav>
+</div></header>
+<div class="hero"><div class="wrap">
+  <span class="kicker">引擎 / 界面工程 · UI 资产体系</span>
+  <h1>aurora-ds · 战斗界面 UI 资产包</h1>
+  <p>一套深色科幻二次元风格的界面资产：图标、切图、设计规范、一致性校验与引擎导入链路齐备，由可复现脚本批量产出，并在战斗 Demo 中实景使用。</p>
+  <div class="tags"><span class="tag">v1.5 · 深色科幻二次元</span><span class="tag">为 UE Demo 直接使用</span><span class="tag">2026-12</span></div>
+</div></div>
+<main class="wrap">
+  <a class="back" href="index.html#engine">← 返回引擎 / 界面工程</a>
+
+  <div class="glance">
+    <div class="gl-h">项目概览</div>
+    <dl>
+      <dt>问题</dt><dd>UI 素材常见的问题是单张尚可、组合后风格不统一、命名混乱、交付到引擎后无法直接使用。</dd>
+      <dt>本人职责</dt><dd>设计系统规范、图标与切图批量产出、一致性校验、引擎导入链路与 Demo 实景验证。</dd>
+      <dt>交付</dt><dd class="gl-big">32 枚矢量图标 · 33 张质感切图 · 3 份机器可读清单 · 2 个生成脚本 · 1 个战斗 Demo</dd>
+      <div class="gl-line"></div>
+      <dt>核心结论</dt><dd>以「单一数据源 + 脚本批量产出」保证风格一致性，每个资产可回溯到源文件与参数。</dd>
+    </dl>
+  </div>
+
+  <div class="rolebar"><span>设计系统</span><span>矢量图标</span><span>质感切图</span><span>一致性校验</span><span>工具脚本</span><span>引擎导入</span></div>
+
+  <section>
+    <h2>背景与目标</h2>
+    <p class="lead">「熟练 PS/AI」这类要求，几张海报无法证明。更有说服力的是：能否交付一套风格统一、命名规范、拿到引擎里能直接用、他人接手也看得懂的资产。</p>
+    <p>因此项目目标不是「画几张图」，而是<b>交付一套能被任务直接使用的专业资产</b>——规范先行、批量产出、可复现、可校验。</p>
+  </section>
+
+  <section>
+    <h2>方法</h2>
+    <p>核心做法为「单一数据源 + 脚本批量产出」：先确定命名公式、8px 网格、组件变体矩阵与动效时长分级，再用脚本从同一套源生成全部图标与切图，使风格天然一致。</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>要求</th><th>满足方式</th></tr></thead>
+      <tbody>
+        <tr><td>矢量图标批量一致性</td><td>统一 24px 网格 / 2px 圆头描边 / 造型语言 / 类别语义色；单一脚本产出，可复现、可扩展</td></tr>
+        <tr><td>设计系统规范性</td><td>命名公式（前缀_类别_名称_状态_倍率）、8px 网格、2 主题 × 4 态按钮变体、尺寸标注、九宫格规范；tokens.json 机器可读</td></tr>
+        <tr><td>质感表现</td><td>半透明面板分层渐变、霓虹外发光、1px 描边渐变模拟顶光、金属按钮高光——每层参数可查</td></tr>
+        <tr><td>跨屏一致性校验</td><td>五维判定（对齐 / 间距 / 配色 / 字号描边 / 跨倍率）：像素采样实测 vs 规范读数</td></tr>
+        <tr><td>交付链路闭环</td><td>切图带九宫格参数直配引擎边框画刷；导入参数表 + 核对清单；Demo 实景使用全部资产并带素材溯源模式</td></tr>
+      </tbody>
+    </table></div>
+    <details class="tech">
+      <summary>实现说明与入库校验</summary>
+      <div class="tech-body">
+        <ol>
+          <li><b>战斗 Demo：</b>Boss 战完整循环——名条 + 阶段刻度、50% 狂暴阶段演出、必杀全屏，实景使用全部资产。</li>
+          <li><b>设计规范书：</b>命名、网格、组件变体、动效系统的完整规范。</li>
+          <li><b>一致性校验：</b>五维判定表，像素采样实测 vs tokens 读数。</li>
+          <li><b>引擎导入指南：</b>导入参数表、核对清单，切图九宫格参数直配。</li>
+        </ol>
+        <p><b>入库前校验（2026-12-06）：</b>52 处页面相对引用全部可解析；4 个 JSON 全部合法；切图清单 33 项与磁盘文件一一对应；图标 32 枚 × 4 种、切图 28 + 5 张齐全；图片无外部绝对链接、无内联 base64；修正 3 处旧版遗留数字口径（图标 24→32、配色 7→11 区间、枚数 24→32），依据一致性页判定表实际记录。</p>
+      </div>
+    </details>
+  </section>
+
+  <section>
+    <h2>结果</h2>
+    <div class="grid">
+      <div class="num"><div class="n">32</div><div class="l">矢量图标 · SVG 源 + PNG 三种倍率</div></div>
+      <div class="num"><div class="n">33</div><div class="l">质感切图 · 带九宫格参数</div></div>
+      <div class="num"><div class="n">2</div><div class="l">批量生成脚本 · 可复现</div></div>
+      <div class="num"><div class="n">1</div><div class="l">可交互战斗 Demo · 实景使用</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>复盘</h2>
+    <div class="takeaway">
+      <p style="margin:0 0 8px"><b>「交付图」与「交付资产」是两回事。</b></p>
+      <p style="margin:0">前者只需好看，后者要能被他人接手、能进引擎、能批量修改。最大的收获是把「单一数据源 + 脚本产出」用于视觉资产——风格一致性不靠人工盯，而靠流程保证。另一体会是溯源的重要性：Demo 带素材溯源模式，每个像素可回溯到文件，遇到质疑时拿得出证据。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>边界说明</h2>
+    <div class="boundary">
+      <ul>
+        <li>切图由脚本复刻 PS 图层堆栈，非手工逐张制作；AI 矢量部分以 SVG 源 + 批量脚本交付。</li>
+        <li>Demo 敌机 / 头像为占位 SVG，正式管线需替换为立绘切图。</li>
+        <li>1x 切图外发光留白偏窄，建议引擎侧使用更高倍率资产。</li>
+        <li>音效为 WebAudio 合成占位，无版权风险。</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="evidence">
+    <h2>证据与核验<span class="verify-chip">清单可比对</span></h2>
+    <p class="ev-sub">资产数量、清单文件与生成脚本一一对应，可逐项比对。</p>
+    <div class="ev-grid">
+      <div class="ev">
+        <div class="ev-t">在线成品</div>
+        <ul>
+          <li><a href="https://www.workbuddy.cn/space/d/hMwzXZVVAQRsWz4dIMGIbg" target="_blank" rel="noopener">aurora-ds v1.5 资产包公开页</a></li>
+          <li>内含设计规范书、一致性校验页、战斗 Demo 与 UE 导入指南，五页互相链接</li>
+        </ul>
+      </div>
+      <div class="ev">
+        <div class="ev-t">机器可读清单</div>
+        <ul>
+          <li><code>01_DesignSystem/tokens.json</code> 设计令牌</li>
+          <li><code>02_Icons/icons-manifest.json</code> 图标清单</li>
+          <li><code>03_Textures/slices-manifest.json</code> 切图与九宫格参数</li>
+        </ul>
+      </div>
+      <div class="ev">
+        <div class="ev-t">可复现脚本</div>
+        <ul>
+          <li><code>07_Scripts/gen_icons.mjs</code>（Node + resvg）</li>
+          <li><code>07_Scripts/gen_textures.py</code>（Python + Pillow）</li>
+          <li>资产可一键再生、可增量扩展</li>
+        </ul>
+      </div>
+      <div class="ev">
+        <div class="ev-t">校验记录</div>
+        <ul>
+          <li>入库前校验：52 处引用可解析、4 个 JSON 合法、33 项切图与磁盘一一对应</li>
+          <li>一致性页判定表：图标 PASS·32/32、配色 PASS·11/11</li>
+        </ul>
+      </div>
+    </div>
+    <div class="attrib"><b>作者归属：</b>本资产包由本人独立开发 <code>aurora-ds v1.5</code>，设计系统规范、矢量图标与质感切图的批量产出、一致性校验及引擎导入链路均由本人设计并实现。可核验材料包括 3 份机器可读清单、2 个可复现生成脚本、入库校验记录及资产包公开页；复刻方式与限制条件如实标注。</div>
+  </div>
+</main>
+<footer>aurora-ds · 引擎 / 界面工程 · 最近更新 2026-12-09</footer>
+</body>
+</html>
