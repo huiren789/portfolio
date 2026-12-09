@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="保质期清单小程序：独立开发的微信小程序，5 页面 + 2 工具模块，7 天临期预警可调，纯本地存储。已完成开发，未上传发布。">
+<title>保质期清单小程序 · 作品集</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d9488'/%3E%3Ctext x='32' y='44' font-size='26' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='white'%3ESP%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+</head>
+<body style="--c:#0d9488">
+<header><div class="hd">
+  <a class="logo" href="index.html">作品<b>集</b></a>
+  <nav>
+    <a href="index.html">总览</a>
+    <a href="index.html#ai">AI / 数据智能</a>
+    <a href="index.html#engine">引擎 / 界面</a>
+    <a href="index.html#product">产品 / 工具</a>
+    <a href="index.html#edu">教育 / 专业</a>
+  </nav>
+</div></header>
+<div class="hero"><div class="wrap">
+  <span class="kicker">产品 / 工具 · 独立开发</span>
+  <h1>保质期清单 · 本地存储的到期提醒工具</h1>
+  <p>记录食品、药品、化妆品的到期日，打开即见临期与到期提醒。纯本地存储，无需账号与后端；临期阈值可调，适配不同物品。</p>
+  <div class="tags"><span class="tag">微信小程序</span><span class="tag">独立开发</span><span class="tag">2026-11</span></div>
+</div></div>
+<main class="wrap">
+  <a class="back" href="index.html#product">← 返回产品 / 工具</a>
+
+  <div class="glance">
+    <div class="gl-h">项目概览</div>
+    <dl>
+      <dt>问题</dt><dd>物品买了记不住、放着放到过期；通用记账工具过重，为一个提醒去注册账号、接后端并不划算。</dd>
+      <dt>本人职责</dt><dd>独立承担产品定义、页面设计、本地存储逻辑、提醒规则与配套文档。</dd>
+      <dt>交付</dt><dd class="gl-big">5 个页面 · 2 个工具模块 · 7 天临期预警可调 · 28 个文件 · 4 份配套文档</dd>
+      <div class="gl-line"></div>
+      <dt>核心结论</dt><dd>明确「不需要什么」比堆功能更重要——去掉后端后，它从半成品变为可完整演示的作品。</dd>
+    </dl>
+  </div>
+
+  <div class="rolebar"><span>产品定义</span><span>页面设计</span><span>本地存储</span><span>提醒逻辑</span><span>文档</span></div>
+
+  <section>
+    <h2>背景与目标</h2>
+    <p class="lead">这类问题不宏大但真实：物品放进冰箱或柜子，几周后翻出来已经过期。市面记账类应用偏重，为一条提醒去注册账号、连接后端，投入产出比不划算。</p>
+    <p>产品定义因此收敛为一句话：<b>打开就看到期提醒、不需要账号的小工具</b>。全部技术选择由此推导。</p>
+  </section>
+
+  <section>
+    <h2>关键决策</h2>
+    <p>最重要的决定是<b>采用纯本地存储，不接后端</b>。小工具不需要账号与多端同步，本地存储使其「做完即可演示」——无后端、无隐私顾虑、无服务器成本。这一取舍直接决定了它能作为完整作品呈现，而非半成品。</p>
+    <p>在此基础上完成 5 个页面 + 2 个工具模块，覆盖录入、清单、分类、提醒主流程；7 天临期阈值设为可调，不写死；附 4 份文档说明结构、用法与交付口径。</p>
+    <details class="tech">
+      <summary>实现说明</summary>
+      <div class="tech-body">
+        <ul>
+          <li>物品与分类采用 <code>wx.getStorageSync</code> 本地存储，无需账号、无需后端。</li>
+          <li>启动即展示临期 / 到期物品，判定线可调（3 / 7 / 15 / 30 天）。</li>
+          <li>页面结构：首页（统计 + 分类筛选 + 批量转移）、添加编辑页、详情页、分类管理页、历史记录页。</li>
+          <li>工具层：<code>utils/store.js</code> 统一本地存储，<code>utils/date.js</code> 负责日期计算。</li>
+          <li>已申请 appid（<code>wx09db69107d6d253d</code>），仅用于开发，不代表已上线。</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <section>
+    <h2>结果</h2>
+    <div class="grid">
+      <div class="num"><div class="n">5</div><div class="l">页面 · 覆盖主流程</div></div>
+      <div class="num"><div class="n">2</div><div class="l">工具模块</div></div>
+      <div class="num"><div class="n">7 天</div><div class="l">临期预警 · 可调</div></div>
+      <div class="num"><div class="n">28</div><div class="l">代码文件</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>复盘</h2>
+    <div class="takeaway">
+      <p style="margin:0 0 8px"><b>小工具的「完成」标准，是能完整演示，而非功能齐全。</b></p>
+      <p style="margin:0">选择纯本地存储是关键判断：为一条提醒搭建账号与后端，投入产出比不划算。想清楚「这个产品不需要什么」，比持续堆功能更重要——去掉后端之后，它反而从半成品变成可完整展示的作品。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>边界说明</h2>
+    <div class="boundary">
+      <ul>
+        <li>已开发完成，未上传、未上线、无用户；申请的 appid 仅用于开发。</li>
+        <li>不接后端，不可多端同步，数据仅存于当前设备。</li>
+        <li>制作时间以 2026-11 工作区记录为准。</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="evidence">
+    <h2>证据与核验<span class="verify-chip">可现场演示</span></h2>
+    <p class="ev-sub">代码包完整留存，可在微信开发者工具中导入运行，逐页核对。</p>
+    <div class="ev-grid">
+      <div class="ev">
+        <div class="ev-t">代码与配置</div>
+        <ul>
+          <li>完整代码包 28 个文件：5 页面 + 2 工具模块 + 配置</li>
+          <li>微信小程序原生开发（WXML / WXSS / JS），无第三方库、无后端</li>
+          <li><code>project.config.json</code> 含开发用 appid</li>
+        </ul>
+      </div>
+      <div class="ev">
+        <div class="ev-t">核验方式</div>
+        <ul>
+          <li>微信开发者工具导入代码包即可运行，逐页查看录入、清单、分类与提醒流程</li>
+          <li>判定线可调（3 / 7 / 15 / 30 天），可现场切换验证</li>
+          <li>代码包 zip 存于本人项目档案 05-证据材料区</li>
+        </ul>
+      </div>
+      <div class="ev">
+        <div class="ev-t">配套文档</div>
+        <ul>
+          <li>开发包说明、资料包（名称 / 简称 / 头像 / 简介）</li>
+          <li>从注册到上线的执行清单</li>
+          <li>变现执行卡</li>
+        </ul>
+      </div>
+    </div>
+    <div class="attrib"><b>作者归属：</b>本项目由本人独立开发。代码包与文档均存于本人项目档案（资料库 01-项目成果 / 保质期清单小程序，证据包见 05-证据材料），可按条目调取并在开发者工具中运行核验。</div>
+  </div>
+</main>
+<footer>保质期清单小程序 · 产品 / 工具 · 最近更新 2026-12-09</footer>
+</body>
+</html>
