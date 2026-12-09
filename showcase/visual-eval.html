@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="视觉模型提示词遵循度评测：8 张单变量对照图、固定 seed、5 条写死标准、像素差量化，并将失败分为可经文案修正与须改流程两类。">
+<title>视觉模型提示词遵循度评测 · 作品集</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ea580c'/%3E%3Ctext x='32' y='44' font-size='26' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='white'%3EVE%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+</head>
+<body style="--c:#ea580c">
+<header><div class="hd">
+  <a class="logo" href="index.html">作品<b>集</b></a>
+  <nav>
+    <a href="index.html">总览</a>
+    <a href="index.html#ai">AI / 数据智能</a>
+    <a href="index.html#engine">引擎 / 界面</a>
+    <a href="index.html#product">产品 / 工具</a>
+    <a href="index.html#edu">教育 / 专业</a>
+  </nav>
+</div></header>
+<div class="hero"><div class="wrap">
+  <span class="kicker">AI / 数据智能 · 对照实验</span>
+  <h1>视觉模型提示词遵循度评测</h1>
+  <p>在同一角色设定下生成八张图片，每次仅改变一个变量。用固定随机种子与预先写定的判定标准逐条核对，将未达标项区分为文案可修正与流程须调整两类。</p>
+  <div class="tags"><span class="tag">模型：Kwai-Kolors/Kolors</span><span class="tag">固定 seed 123456</span><span class="tag">2026-12-02</span></div>
+</div></div>
+<main class="wrap">
+  <a class="back" href="index.html#ai">← 返回 AI / 数据智能</a>
+
+  <div class="glance">
+    <div class="gl-h">项目概览</div>
+    <dl>
+      <dt>问题</dt><dd>生图结果不符预期时，通常反复修改提示词碰运气，无法判断是哪一句起作用、哪一句无效。</dd>
+      <dt>本人职责</dt><dd>独立完成设定拆解、实验设计、逐张核对、量化分析与接口能力排查。</dd>
+      <dt>交付</dt><dd class="gl-big">8 张单变量对照图 · 固定 seed 123456 · 5 条预判标准 · 像素差量化</dd>
+      <div class="gl-line"></div>
+      <dt>核心结论</dt><dd>否定式约束会连带抑制画面物件（文案可修）；构图留白八张全部未达标，须改生成流程。</dd>
+    </dl>
+  </div>
+
+  <div class="rolebar"><span>问题拆解</span><span>实验设计</span><span>变量控制</span><span>量化分析</span><span>接口排错</span></div>
+
+  <section>
+    <h2>背景与方法</h2>
+    <p class="lead">给定明确的角色设定后，生成结果仍有若干处不符；但无法判断是哪句提示词未生效，也不知道应修改文字还是更换方法。</p>
+    <p>若一次改动多处，则无法归因。整个实验只守一条原则：<b>每次仅改变一个变量，其余全部固定</b>。</p>
+    <p>先将设定拆为 5 条可逐条判定的标准，预先写死「看到什么算达标」，避免采用「好看」「高级」这类无法判定的表述：</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>#</th><th>设定要求</th><th>判定口径</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>银发少女冒险者</td><td>头发银 / 灰白，人物明显</td></tr>
+        <tr><td>2</td><td>胸前蓝色宝石徽章</td><td>胸口位置有蓝色发光宝石状物件</td></tr>
+        <tr><td>3</td><td>深色斗篷 + 左手小灯</td><td>两样都出现才算达标</td></tr>
+        <tr><td>4</td><td>雨夜城市 + 水洼反光</td><td>有雨、有城市、地面有倒影</td></tr>
+        <tr><td>5</td><td>扁平插画 + 下方留白</td><td>两样都满足才算达标</td></tr>
+      </tbody>
+    </table></div>
+    <p style="margin-top:16px">A→E 阶梯每次仅增加一类约束，固定 seed 123456 以保证变化可归因；再对 D 做 seed 扫描与 API 参数对照，分别验证随机种子与接口参数的影响。</p>
+    <details class="tech">
+      <summary>实验分组与量化方法</summary>
+      <div class="tech-body">
+        <div class="tablewrap"><table>
+          <thead><tr><th>实验</th><th>改动</th><th>检验内容</th></tr></thead>
+          <tbody>
+            <tr><td>A_base</td><td>基线，一句中文</td><td>最少信息下的输出</td></tr>
+            <tr><td>B_detail</td><td>加「胸口正中央、左手提灯」</td><td>主体细节定位</td></tr>
+            <tr><td>C_style</td><td>再加「不要写实、不要 3D」</td><td>风格否定句</td></tr>
+            <tr><td>D_layout</td><td>再加「下方 20% 纯色留白」</td><td>构图留白</td></tr>
+            <tr><td>E_english</td><td>D 的英文等价写法</td><td>语言是否为变量</td></tr>
+            <tr><td>D_seed20261202 / D_seed777</td><td>仅换 seed</td><td>随机种子的影响</td></tr>
+            <tr><td>D_negparam</td><td>同提示词同 seed，加 negative_prompt</td><td>接口参数是否真正生效</td></tr>
+          </tbody>
+        </table></div>
+        <p style="margin-top:14px"><b>逐张核对：</b>A_base 4/5、B_detail 4/5，小灯均已画出；自 C_style 加入风格否定句起降至 3/5，小灯消失；下方留白八张全部未出现。</p>
+        <p><b>相邻版本像素平均差（0–255）：</b>A→B 16.70；B→C 23.80（变化更大且小灯消失）；C→D 9.44；D→E 37.17；D→seed20261202 43.83、D→seed777 47.36（seed 主导构图）；D→negative_prompt 22.50（参数确实改变输出）。</p>
+      </div>
+    </details>
+  </section>
+
+  <section>
+    <h2>结果 · 五项结论</h2>
+    <ol>
+      <li><b>模型本身能画出小灯</b>——A、B 在同 seed 下均画出。</li>
+      <li><b>否定式风格约束存在连带副作用</b>：B→C 仅增加「不要写实 / 不要 3D」，小灯随之消失，属约束连带抑制，而非漏写。</li>
+      <li><b>下方留白为稳定盲区</b>：八种写法全部未达标，须在生成后裁图或加图层，属流程问题。</li>
+      <li><b>换语言、换 seed 改变的是构图而非遵循度</b>：像素差最大，但目标项该丢仍丢。</li>
+      <li><b>negative_prompt 为软约束</b>：同 seed 下哈希不同、像素差 22.50，说明接口确实处理；但背景招牌文字与平台水印仍在，不能当作保证排除某元素的硬过滤器。</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>接口能力排查</h2>
+    <p>原计划使用识图接口自动判图，连续三次返回 HTTP 500。排查发现平台返回的图片 URL 携带 <code>X-Amz-Expires=3600</code>，签名链接 1 小时后过期，生成后立即调用正常（HTTP 200）。</p>
+    <p>更关键的发现是：返回 200 并不代表任务完成——接口给出的是图片文字识别（OCR）结果与坐标标签，而非「有没有银发少女」这类画面描述。盘点平台模型后确认仅 Qwen3-VL 支持画面描述。因此画面判断最终由人工按预设的 5 条标准逐条完成，未假称自动化。</p>
+  </section>
+
+  <section>
+    <h2>复盘</h2>
+    <div class="takeaway">
+      <p style="margin:0 0 8px"><b>先给失败分类，再决定修复方式。</b></p>
+      <p style="margin:0">最大收获不是某个提示词技巧，而是把失败分成两类：小灯受否定式约束连带抑制，改文字可修；留白是稳定盲区，八种写法全部失败，只能走后期流程。不分类就会持续在错误方向上改提示词。另一教训是不要迷信自动化——识图接口只返回 OCR，若直接当作判图结果，整个结论都是错的。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>边界说明</h2>
+    <div class="boundary">
+      <ul>
+        <li>量化结论仅适用于该设定、该模型与这 8 张图；像素差用于佐证变化幅度，不作为正确性判断。</li>
+        <li>识图接口核查发现返回的是 OCR 文字与坐标标签，非画面描述；画面判断按预设标准逐条人工完成。</li>
+        <li>接口 Key 仅从环境变量读取，未写入任何文件或提交。</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="evidence">
+    <h2>证据与核验<span class="verify-chip">逐条留痕</span></h2>
+    <p class="ev-sub">每次调用的完整参数、时间戳、耗时与哈希均已记录，可按字段逐条比对。</p>
+    <div class="ev-grid">
+      <div class="ev">
+        <div class="ev-t">原始调用记录</div>
+        <ul>
+          <li><code>2026-12-02-实验调用证据manifest.json</code>：逐条含 id、status、started_at、完整提示词、seed、推理耗时、文件字节数与 sha256</li>
+          <li>例：D_layout 推理 3.287s，sha256 <code>63f4e8a6…</code>；D_negparam 推理 3.936s，sha256 <code>bdf42d97…</code></li>
+          <li>同 seed 下哈希不同，证明参数确实被处理</li>
+        </ul>
+      </div>
+      <div class="ev">
+        <div class="ev-t">对照图与判定表</div>
+        <ul>
+          <li>8 张单变量图（A_base / B_detail / C_style / D_layout / E_english / 两个 seed 变体 / D_negparam）</li>
+          <li>5 条标准的逐张核对结果表</li>
+          <li>相邻版本像素平均差计算记录</li>
+        </ul>
+      </div>
+    </div>
+    <div class="attrib"><b>作者归属：</b>实验由本人独立设计、执行并记录。原始图片、manifest 与核对表存于本人项目档案（资料库 01-项目成果 / 视觉模型评测 Demo），可按条目调取核验。</div>
+  </div>
+</main>
+<footer>视觉模型提示词遵循度评测 · AI / 数据智能 · 最近更新 2026-12-09</footer>
+</body>
+</html>
