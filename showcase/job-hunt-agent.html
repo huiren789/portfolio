@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="job-hunt-agent：把找实习跑成闭环的 AI 工作流，筛选→投递→反馈→归因→改进。8 类反馈归因、只读检测器、18 项单元测试，Python 零额外依赖。">
+<title>job-hunt-agent · 作品集</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d9488'/%3E%3Ctext x='32' y='44' font-size='24' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='white'%3EJH%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body style="--c:#0d9488">
+<header><div class="hd">
+  <a class="logo" href="index.html">作品<b>集</b></a>
+  <nav>
+    <a href="index.html">总览</a>
+    <a href="index.html#ai">AI / 数据智能</a>
+    <a href="index.html#engine">引擎 / 界面</a>
+    <a href="index.html#product">产品 / 工具</a>
+    <a href="index.html#edu">教育 / 专业</a>
+  </nav>
+</div></header>
+<div class="hero"><div class="wrap">
+  <span class="kicker">产品 / 工具 · 开源工具</span>
+  <h1>job-hunt-agent · 把找实习跑成闭环</h1>
+  <p>一套找实习的方法与执行工具：投之前按固定规则筛，收到回复先分类再决定回什么，攒够真反馈才生成改进计划。工具只读、隐私优先。</p>
+  <div class="tags"><span class="tag">独立开发</span><span class="tag">Python 3.8+ · 核心零依赖</span><span class="tag">18 项单元测试</span></div>
+</div></div>
+<main class="wrap">
+  <a class="back" href="index.html#product">← 返回产品 / 工具</a>
+
+  <div class="glance">
+    <div class="gl-h">项目概览</div>
+    <dl>
+      <dt>问题</dt><dd>投了很多岗没回音，卡在两处：不知道该投什么（海投不匹配），收到回复后不知道下一步（拒了不知原因、客套当真反馈）。</dd>
+      <dt>本人职责</dt><dd>独立完成方法文档、反馈归因代码、只读检测器、数据箱、改进计划生成与 CLI。</dd>
+      <dt>交付</dt><dd class="gl-big">筛选规则 + 反馈判断 7 份方法文档 · 8 类归因 · 只读检测器 · 18 项单元测试 · HTML 看板</dd>
+      <div class="gl-line"></div>
+      <dt>核心结论</dt><dd>归因必须规则驱动、可复现，不能让模型每次给不同答案；LLM 只是可选增强，默认不启用。</dd>
+    </dl>
+  </div>
+
+  <div class="rolebar"><span>方法设计</span><span>规则引擎</span><span>反馈归因</span><span>只读检测</span><span>CLI</span><span>测试</span></div>
+
+  <section>
+    <h2>背景与目标</h2>
+    <p class="lead">投递没有回音，通常不是"投得不够多"，而是两处断点：投之前没筛，投之后没把反馈变成下一步行动。</p>
+    <p>本项目把这两处做成闭环：<b>筛选 → 投递 → 反馈 → 归因 → 改进</b>。方法部分告诉你怎么判断，工具部分把判断落成可复现的代码。</p>
+  </section>
+
+  <section>
+    <h2>关键决策</h2>
+    <ol class="steps">
+      <li><b>真反馈过滤先行。</b>客套婉拒、系统通知、含糊回复一律不入库；"感谢投递但因缺 X"这类客套＋具体理由的混合回复算真反馈——专门处理。</li>
+      <li><b>归因规则驱动，LLM 可选。</b>8 类归因用规则打分 + 置信度（high/medium/low），低置信归"其他"不硬套。只有规则判不出来且主动注入 client 时才调用模型——归因是统计口径，必须可复现。</li>
+      <li><b>检测器只读。</b>用自己的浏览器登录态读招聘站消息，按关键词判三类（想聊 / 过了 / 拒了），去重写本地 outbox；不投递、不发消息、不点提交，遇验证码直接跳过。</li>
+    </ol>
+    <details class="tech">
+      <summary>实现说明</summary>
+      <div class="tech-body">
+        <ul>
+          <li><code>agent/</code>：反馈过滤、8 类归因、数据箱（原话 + source_id 双重去重）、改进计划、单文件 HTML 看板。</li>
+          <li><code>automation/detect.py</code>：Playwright 只读检测；平台信息全部写在 <code>config.py</code>，脚本本身不含具体网站信息。</li>
+          <li>数据箱只写真样本，按归因次数排 P1/P2/P3，每条建议附支撑原话；<b>没有真样本时明确拒绝生成</b>。</li>
+          <li>复现命令：<code>python -m unittest discover -s tests -v</code>（18 项，标准库零依赖）。</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <section>
+    <h2>结果</h2>
+    <div class="grid">
+      <div class="num"><div class="n">8 类</div><div class="l">反馈归因 · 带置信度</div></div>
+      <div class="num"><div class="n">18</div><div class="l">单元测试 · 全绿</div></div>
+      <div class="num"><div class="n">7 份</div><div class="l">方法文档 · 成体系</div></div>
+      <div class="num"><div class="n">只读</div><div class="l">检测器 · 不投递不发消息</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>复盘</h2>
+    <div class="takeaway">
+      <p style="margin:0 0 8px"><b>把"反馈"当数据，先要定义什么算数据。</b></p>
+      <p style="margin:0">最大的收获是克制：客套话不进数据箱、置信度低不硬套类别、没样本就不生成计划。一个"看起来更智能"的做法是把所有回复都喂给模型归因，但那样每次结果不同、无法统计。宁可规则笨一点，也要可复现——这是这个项目与 ExamRAG 一脉相承的判断。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>边界说明</h2>
+    <div class="boundary">
+      <ul>
+        <li>仓库不含真实个人信息、简历、投递记录、登录态；这些均在 .gitignore，不进 git。</li>
+        <li>检测器只读，遇极验 / 滑块直接跳过，不绕过不硬闯；网站改版后选择器需自行更新。</li>
+        <li>仓库没有自动发邮件代码；改进计划只反映已收到的真反馈，不构成"补了就能过"的承诺。</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="evidence">
+    <h2>证据与核验<span class="verify-chip">可公开复核</span></h2>
+    <p class="ev-sub">仓库公开，方法文档与代码均可逐条查看，测试可本地复跑。</p>
+    <div class="ev-grid">
+      <div class="ev">
+        <div class="ev-t">源码与测试</div>
+        <ul>
+          <li><a href="https://github.com/huiren789/job-hunt-agent" target="_blank" rel="noopener">github.com/huiren789/job-hunt-agent</a></li>
+          <li><code>agent/</code> 归因代码 + <code>tests/</code> 18 项单元测试</li>
+          <li>复跑：<code>python -m unittest discover -s tests -v</code></li>
+        </ul>
+      </div>
+      <div class="ev">
+        <div class="ev-t">方法与模板</div>
+        <ul>
+          <li><code>docs/</code> 7 份：总 SOP、筛选规则、反馈判断、话术原则、拒因数据箱、改进计划、渠道地图</li>
+          <li><code>templates/</code> 追踪表模板（13 列）+ 改进计划看板模板</li>
+          <li><code>examples/</code> 合成示例反馈，无真实信息</li>
+        </ul>
+      </div>
+    </div>
+    <div class="attrib"><b>作者归属：</b>本项目由本人独立开发。方法文档、代码、测试与模板均在本人公开仓库，可逐条核验。</div>
+  </div>
+</main>
+<footer>job-hunt-agent · 产品 / 工具 · 最近更新 2026-12-15</footer>
+</body>
+</html>
