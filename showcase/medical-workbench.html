@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="医联工作台 · 业务工单看板：能点能改、刷新后保留数据的内部工单看板原型，配 PRD、27 项逻辑测试与零依赖校验脚本。演示数据全部虚构。">
+<title>医联工作台 · 业务工单看板 · 作品集</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d9488'/%3E%3Ctext x='32' y='43' font-size='26' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='white'%3EMW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body style="--c:#0d9488">
+<header><div class="hd">
+  <a class="logo" href="index.html">作品<b>集</b></a>
+  <nav>
+    <a href="index.html">总览</a>
+    <a href="index.html#ai">AI / 数据智能</a>
+    <a href="index.html#engine">引擎 / 界面</a>
+    <a href="index.html#product">产品 / 工具</a>
+    <a href="index.html#edu">教育 / 专业</a>
+  </nav>
+</div></header>
+<div class="hero"><div class="wrap">
+  <span class="kicker">产品 / 工具 · 内部工具原型</span>
+  <h1>医联工作台 · 业务工单看板</h1>
+  <p>一个能点、能改、刷新后仍保留数据的业务工单看板原型，配套 PRD、测试记录、推广与沟通模板，以及零依赖的 Python 校验脚本。所有演示数据虚构。</p>
+  <div class="tags"><span class="tag">独立设计实现</span><span class="tag">HTML 单文件 · 本地持久化</span><span class="tag">27 项逻辑测试</span></div>
+</div></div>
+<main class="wrap">
+  <a class="back" href="index.html#product">← 返回产品 / 工具</a>
+
+  <div class="glance">
+    <div class="gl-h">项目概览</div>
+    <dl>
+      <dt>问题</dt><dd>工单状态散落、批量操作繁琐、阈值口径靠口头约定，缺少一个可直接试用的看板原型来验证流程。</dd>
+      <dt>本人职责</dt><dd>独立完成原型、PRD、逻辑测试、零依赖校验脚本、推广说明与反馈闭环模板。</dd>
+      <dt>交付</dt><dd class="gl-big">1 个可点页面 · 27 项逻辑断言全通过 · 零依赖校验脚本 3 模式真跑 · 12 项配套材料 · ZIP 13 文件</dd>
+      <div class="gl-line"></div>
+      <dt>核心结论</dt><dd>把"做完"的边界写死：跑过的写结果，没做的不许包装——真人点击试用、真实用户、上线均未发生，明确留空。</dd>
+    </dl>
+  </div>
+
+  <div class="rolebar"><span>产品设计</span><span>前端原型</span><span>逻辑测试</span><span>校验脚本</span><span>PRD</span><span>推广与反馈模板</span></div>
+
+  <section>
+    <h2>背景与目标</h2>
+    <p class="lead">内部业务工单流转需要一个可快速试用的看板，来验证状态流转、批量操作、阈值配置是否顺手。目标不是上线，而是<b>交付一个能被点开、能被测试、能推进到下一步决策的原型</b>。</p>
+  </section>
+
+  <section>
+    <h2>做了什么</h2>
+    <ul>
+      <li><b>看板页面：</b>HTML 单文件、0 个外部链接；支持状态流转、增删改查、筛选、批量操作、阈值配置与本地持久化，刷新后数据保留。</li>
+      <li><b>逻辑测试：</b>Node 夹具加载真实页面脚本，27 项断言全通过——增删改查、筛选、批量、阈值边界、持久化、导入导出。</li>
+      <li><b>零依赖校验脚本：</b>Python 编写，三种模式真跑：默认 / 导入模式失败 0、警告 0、规则自检 0 失败、退出码 0；坏数据模式报出 4 项失败、退出码 1。</li>
+      <li><b>配套材料：</b>PRD、独立验证指南、推广说明、沟通模板、试用采集脚本、反馈记录表（空表）、演示导出数据。</li>
+    </ul>
+    <details class="tech">
+      <summary>演示数据与隐私</summary>
+      <div class="tech-body">
+        <ul>
+          <li>12 条演示数据全部虚构，界面常驻"演示数据 · 全部虚构"提示。</li>
+          <li>负责人写作同事 A / B / C / D，不含任何真实姓名或业务数据。</li>
+          <li>页面无外部链接、无网络请求，可离线打开。</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <section>
+    <h2>结果</h2>
+    <div class="grid">
+      <div class="num"><div class="n">27</div><div class="l">逻辑断言 · 全通过</div></div>
+      <div class="num"><div class="n">0</div><div class="l">外部链接 · 单文件</div></div>
+      <div class="num"><div class="n">3 模式</div><div class="l">校验脚本 · 真跑</div></div>
+      <div class="num"><div class="n">13</div><div class="l">文件 · 完整作品包</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>复盘</h2>
+    <div class="takeaway">
+      <p style="margin:0 0 8px"><b>"没做"要和"做了"写得一样清楚。</b></p>
+      <p style="margin:0">这个项目的产出不在代码量，而在把证据链做完整：跑过的写实际结果，没跑的标"未执行"；演示数据全部虚构并常驻提示；反馈表没有真实试用就保持空表。简历上能写什么、不能写什么，逐条划清——这比多堆一个功能更有价值。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>边界说明</h2>
+    <div class="boundary">
+      <ul>
+        <li>真人浏览器点击 M01–M08：未执行，测试记录表标"未执行"。</li>
+        <li>2–3 人真实试用：未发生，反馈记录表保持空表。</li>
+        <li>公司内部推广、上线、真实业务系统对接：未发生。</li>
+        <li>本版没有 AI 功能、不接模型，不编准确率或成本数字。</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="evidence">
+    <h2>证据与核验<span class="verify-chip">逐项留痕</span></h2>
+    <p class="ev-sub">材料均在云端成果库，可点开逐项核对；数字只写实际跑过的结果。</p>
+    <div class="ev-grid">
+      <div class="ev">
+        <div class="ev-t">可直接点开</div>
+        <ul>
+          <li><a href="https://www.workbuddy.cn/space/d/IxFFrdWuq5780czyHsrTyJ" target="_blank" rel="noopener">看板页面</a></li>
+          <li><a href="https://www.workbuddy.cn/space/d/H7GdS5fRfkeVERnkPcHTtv" target="_blank" rel="noopener">PRD</a></li>
+          <li><a href="https://www.workbuddy.cn/space/d/xOTUGY8H7qFVm30tj7E9UK" target="_blank" rel="noopener">完整作品包 ZIP（13 文件）</a></li>
+        </ul>
+      </div>
+      <div class="ev">
+        <div class="ev-t">测试与校验</div>
+        <ul>
+          <li><a href="https://www.workbuddy.cn/space/d/8frmRYj90eWCkcqLMSMe3A" target="_blank" rel="noopener">测试记录表（27 项）</a></li>
+          <li><a href="https://www.workbuddy.cn/space/d/24T8yW7ksGOFGeJWTMXzcA" target="_blank" rel="noopener">脚本运行记录</a></li>
+          <li><a href="https://www.workbuddy.cn/space/d/j7KlcrgoxnVSxGhz3hjmfo" target="_blank" rel="noopener">校验报告 · 默认模式</a></li>
+          <li><a href="https://www.workbuddy.cn/space/d/lRKsZ1zONffV5qFnkhaYKH" target="_blank" rel="noopener">校验报告 · 导入模式</a></li>
+        </ul>
+      </div>
+      <div class="ev">
+        <div class="ev-t">推广与反馈闭环</div>
+        <ul>
+          <li><a href="https://www.workbuddy.cn/space/d/Mb1aCllepeOyn52e4m51vD" target="_blank" rel="noopener">推广说明</a></li>
+          <li><a href="https://www.workbuddy.cn/space/d/hjHrcrdjxlOeEmDF6Uojyh" target="_blank" rel="noopener">沟通记录模板</a></li>
+          <li><a href="https://www.workbuddy.cn/space/d/ukklhL1XMXZfZCxWuqcXJm" target="_blank" rel="noopener">反馈记录表（空表）</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="attrib"><b>作者归属：</b>本项目由本人独立设计并实现。全部材料存于本人云端成果库（01-项目成果 / 05-证据材料），可按条目调取核验。</div>
+  </div>
+</main>
+<footer>医联工作台 · 产品 / 工具 · 最近更新 2026-12-15</footer>
+</body>
+</html>
